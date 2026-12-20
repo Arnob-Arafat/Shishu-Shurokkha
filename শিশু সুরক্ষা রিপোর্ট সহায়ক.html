@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>শিশু সুরক্ষা রিপোর্ট সহায়ক | Child Safety Report Helper</title>
+<meta name="claude:search" content="A bilingual Bangla and English guide that helps people report suspected child sexual exploitation online. It walks you through a few questions, prepares a text-only report summary, and shows where to send it. It never fetches, stores or shows images. Similar to a safe reporting wizard or child protection helpline guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&family=Source+Sans+3:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#F2F6F7;--card:#fff;--ink:#12263A;--mute:#52667A;--line:#CBD7DE;--acc:#0B6E6E;--acc-t:#fff;--warn:#FCE9E7;--warn-i:#8C1D18;--soft:#E3F0F0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A24;--card:#16252F;--ink:#E6EEF3;--mute:#9DB1BF;--line:#2B4050;--acc:#4FC1BC;--acc-t:#08201F;--warn:#3A1C1A;--warn-i:#FFB4AB;--soft:#173432;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1A24;--card:#16252F;--ink:#E6EEF3;--mute:#9DB1BF;--line:#2B4050;--acc:#4FC1BC;--acc-t:#08201F;--warn:#3A1C1A;--warn-i:#FFB4AB;--soft:#173432;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Noto Sans Bengali","Source Sans 3",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 18px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+h1{font-size:1.55rem;line-height:1.3;margin:6px 0 4px;font-weight:800}
+h2{font-size:1.15rem;margin:0 0 10px;font-weight:800}
+p{margin:0 0 10px}
+.mute{color:var(--mute);font-size:.95rem}
+.lang{display:flex;border:1.5px solid var(--acc);border-radius:8px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;color:var(--acc);padding:6px 14px;font:inherit;font-weight:600;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--acc);color:var(--acc-t)}
+.sos{background:var(--warn);color:var(--warn-i);border-left:6px solid var(--warn-i);padding:12px 14px;border-radius:4px;margin:14px 0}
+.sos b{font-weight:800}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:16px 0}
+.tabs{display:flex;gap:6px;margin:18px 0 0;border-bottom:2px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:8px 14px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--acc);border-color:var(--acc)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:400}
+.chk input{margin-top:7px;width:18px;height:18px;flex:none}
+button.main{background:var(--acc);color:var(--acc-t);border:0;border-radius:8px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;margin-top:16px}
+button.sec{background:transparent;color:var(--acc);border:1.5px solid var(--acc);border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:800;font-size:.95rem}
+.pri.u{background:var(--warn-i);color:var(--warn)}
+.pri.n{background:var(--soft);color:var(--acc)}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;font-size:.95rem;margin:10px 0}
+.dest{border-top:1px solid var(--line);padding:12px 0}
+.dest:first-of-type{border-top:0}
+.dest b{display:block}
+a{color:var(--acc);font-weight:600;word-break:break-all}
+ul{padding-left:20px;margin:6px 0 12px}
+li{margin:4px 0}
+.hide{display:none}
+.no{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.no div{padding:10px 12px;border-radius:8px;font-size:.95rem}
+.no .y{background:var(--soft)}.no .x{background:var(--warn);color:var(--warn-i)}
+@media(max-width:520px){.no{grid-template-columns:1fr}}
+@media print{.lang,.tabs,button{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1 id="t_title"></h1>
+    <p class="mute" id="t_sub"></p>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="bn" aria-pressed="true">বাংলা</button>
+    <button id="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<div class="sos" role="alert" id="t_sos"></div>
+
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab1" aria-selected="true"></button>
+  <button role="tab" id="tab2" aria-selected="false"></button>
+</div>
+
+<section id="p1">
+  <div class="panel">
+    <h2 id="t_rules_h"></h2>
+    <div class="no"><div class="y" id="t_do"></div><div class="x" id="t_dont"></div></div>
+  </div>
+
+  <div class="panel" id="formPanel">
+    <label for="platform" id="l_platform"></label>
+    <select id="platform"></select>
+    <label for="link" id="l_link"></label>
+    <input type="text" id="link" autocomplete="off" inputmode="url">
+    <label for="kind" id="l_kind"></label>
+    <select id="kind"></select>
+    <label id="l_urg"></label>
+    <div id="urg"></div>
+    <label for="desc" id="l_desc"></label>
+    <textarea id="desc"></textarea>
+    <p class="mute" id="t_desc_note"></p>
+    <button class="main" id="go"></button>
+  </div>
+
+  <div class="panel hide" id="result" aria-live="polite">
+    <h2 id="r_h"></h2>
+    <p><span id="r_pri" class="pri"></span></p>
+    <p id="r_sum_h" style="font-weight:600;margin-bottom:0"></p>
+    <pre id="r_sum"></pre>
+    <button class="sec" id="copy"></button>
+    <h2 style="margin-top:22px" id="r_where"></h2>
+    <div id="dests"></div>
+    <p class="mute" id="r_verify"></p>
+    <button class="sec" id="again" style="margin-top:8px"></button>
+  </div>
+</section>
+
+<section id="p2" class="hide">
+  <div class="panel" id="learn"></div>
+</section>
+
+<p class="mute" id="t_foot" style="margin-top:24px"></p>
+</main>
+
+<script>
+(function(){
+var L='bn';
+var T={
+bn:{
+title:'শিশু সুরক্ষা রিপোর্ট সহায়ক',
+sub:'অনলাইনে শিশুর ক্ষতিকর কনটেন্ট দেখলে নিরাপদে রিপোর্ট করুন। এই টুল কোনো ছবি বা ভিডিও আনে না, দেখায় না, জমা রাখে না।',
+sos:'<b>কোনো শিশু এখনই বিপদে থাকলে</b> ৯৯৯-এ কল করুন, অথবা জাতীয় শিশু হেল্পলাইন <b>১০৯৮</b>-এ ফোন করুন।',
+tab1:'রিপোর্ট তৈরি করুন',tab2:'জানুন',
+rules_h:'শুরুর আগে',
+do:'<b>করুন</b><ul><li>শুধু লিংক বা ইউজারনেম টুকে রাখুন</li><li>সরাসরি প্ল্যাটফর্মের রিপোর্ট বাটন ব্যবহার করুন</li><li>কর্তৃপক্ষের উপর ছেড়ে দিন</li></ul>',
+dont:'<b>করবেন না</b><ul><li>ছবি বা ভিডিও ডাউনলোড, স্ক্রিনশট বা শেয়ার করা (এটি অপরাধ হতে পারে)</li><li>কারও নাম ফেসবুক গ্রুপে প্রচার করা বা নিজে মোকাবিলা করা</li><li>গণরিপোর্টের ডাক দেওয়া, নিরীহ মানুষও ভুলে ফেঁসে যেতে পারেন</li></ul>',
+platform:'কোন প্ল্যাটফর্মে দেখেছেন?',
+platforms:['ফেসবুক','ইউটিউব','টিকটক','ইনস্টাগ্রাম','হোয়াটসঅ্যাপ / টেলিগ্রাম','ওয়েবসাইট','অন্য'],
+link:'লিংক বা ইউজারনেম',
+linkph:'যেমন: https://… অথবা @username',
+kind:'কী ধরনের সমস্যা?',
+kinds:['শিশুর যৌন নির্যাতনের ছবি/ভিডিও','শিশুকে ফুসলানো বা অনলাইনে যৌন আলাপ (গ্রুমিং)','শিশুকে ব্ল্যাকমেইল বা টাকা দাবি','বিজ্ঞাপন বা লিংক যা এ ধরনের কনটেন্টের দিকে নিয়ে যায়','নিশ্চিত নই, কিছু সন্দেহজনক লাগছে'],
+urg:'প্রযোজ্য হলে টিক দিন',
+urgs:['শিশুটি এখন সরাসরি বিপদে আছে বলে মনে হয়','শিশুটি আমার চেনা বা আশপাশের এলাকার','লাইভ স্ট্রিম বা চলমান ঘটনা','শিশুটি খুব ছোট (প্রায় ১২ বছরের নিচে)'],
+desc:'সংক্ষেপে কী ঘটছে (ঐচ্ছিক)',
+desc_note:'কনটেন্টের বর্ণনা দেবেন না। শুধু জানান কেন সন্দেহ হয়েছে, যেমন মন্তব্যের ধরন বা অ্যাকাউন্টের আচরণ।',
+go:'রিপোর্ট প্রস্তুত করুন',
+needlink:'অনুগ্রহ করে লিংক বা ইউজারনেম দিন।',
+r_h:'আপনার রিপোর্ট প্রস্তুত',
+pu:'জরুরি: আগে ফোন করুন',pn:'সাধারণ',
+sum_h:'সারসংক্ষেপ (শুধু লেখা, কপি করে পাঠান):',
+copy:'কপি করুন',copied:'কপি হয়েছে',
+where:'কোথায় পাঠাবেন',
+verify:'যোগাযোগের তথ্য বদলাতে পারে। পাঠানোর আগে প্রতিষ্ঠানের নিজস্ব সাইটে যাচাই করে নিন।',
+again:'নতুন রিপোর্ট',
+d:[
+ {n:'৯৯৯ জাতীয় জরুরি সেবা',t:'শিশু এখনই বিপদে থাকলে।',u:'tel:999',l:'৯৯৯'},
+ {n:'জাতীয় শিশু হেল্পলাইন ১০৯৮',t:'বিনামূল্যে ফোন। শিশু সুরক্ষা সহায়তা ও পরামর্শ।',u:'tel:1098',l:'১০৯৮'},
+ {n:'প্ল্যাটফর্মের নিজস্ব রিপোর্ট',t:'পোস্ট বা প্রোফাইলের মেনু থেকে "রিপোর্ট" বেছে শিশু নির্যাতন/যৌন শোষণ নির্বাচন করুন। এটি দ্রুততম উপায়।',u:'',l:''},
+ {n:'Internet Watch Foundation (IWF)',t:'আন্তর্জাতিক রিপোর্ট পোর্টাল। অজ্ঞাতনামে রিপোর্ট করা যায়।',u:'https://report.iwf.org.uk',l:'report.iwf.org.uk'},
+ {n:'NCMEC CyberTipline',t:'যুক্তরাষ্ট্রভিত্তিক শিশু সুরক্ষা সংস্থা।',u:'https://report.cybertip.org',l:'report.cybertip.org'}
+],
+learn:'<h2>গ্রুমিংয়ের সতর্ক সংকেত</h2><ul><li>অপরিচিত কেউ শিশুর সঙ্গে গোপনে যোগাযোগ রাখছে বা "কাউকে বলো না" বলছে</li><li>উপহার, মোবাইল ব্যালেন্স বা টাকার প্রলোভন</li><li>ব্যক্তিগত ছবি চাওয়া, বা ছবি দিয়ে ভয় দেখানো</li><li>শিশুর হঠাৎ মনমরা হওয়া, ফোন লুকানো, ঘুম বা আচরণে পরিবর্তন</li></ul><h2>শিশু কিছু বললে</h2><ul><li>শান্ত থাকুন, মন দিয়ে শুনুন, বলুন "তুমি ঠিক করেছ বলেছ, এটা তোমার দোষ নয়"</li><li>জেরা করবেন না, অভিযুক্ত বা শিশুকে শাস্তি দেবেন না</li><li>১০৯৮ বা স্থানীয় সুরক্ষা সেবায় সাহায্য নিন</li></ul><h2>কেন গণরিপোর্ট নয়</h2><p>ভুল অভিযোগে নিরীহ মানুষের ক্ষতি, এমনকি গণপিটুনির ঝুঁকি থাকে। প্রশিক্ষিত কর্মীরা যাচাই করেন, তাই রিপোর্ট একবার সঠিক জায়গায় দেওয়াই যথেষ্ট।</p>',
+foot:'এই টুল কোনো তথ্য সার্ভারে পাঠায় না বা সংরক্ষণ করে না। পাতা বন্ধ করলে সব মুছে যায়। এটি আইনি বা পেশাদার পরামর্শের বিকল্প নয়।',
+lbl:{p:'প্ল্যাটফর্ম',l:'লিংক/ইউজারনেম',k:'ধরন',f:'জরুরি সংকেত',d:'বর্ণনা',none:'কিছু নেই',head:'শিশু সুরক্ষা রিপোর্ট'}
+},
+en:{
+title:'Child Safety Report Helper',
+sub:'Report harmful content involving children safely. This tool never fetches, shows or stores any images or video.',
+sos:'<b>If a child is in danger right now</b>, call 999, or the National Child Helpline on <b>1098</b>.',
+tab1:'Prepare a report',tab2:'Learn',
+rules_h:'Before you start',
+do:'<b>Do</b><ul><li>Note only the link or username</li><li>Use the platform’s own report button</li><li>Leave the rest to the authorities</li></ul>',
+dont:'<b>Don’t</b><ul><li>Download, screenshot or share the images or video (this can be a crime)</li><li>Post anyone’s name in groups or confront them yourself</li><li>Call for mass reporting: innocent people can be wrongly accused</li></ul>',
+platform:'Where did you see it?',
+platforms:['Facebook','YouTube','TikTok','Instagram','WhatsApp / Telegram','A website','Other'],
+link:'Link or username',
+linkph:'e.g. https://… or @username',
+kind:'What kind of problem is it?',
+kinds:['Sexual abuse images or video of a child','Grooming or sexual chat with a child','Blackmail or money demands targeting a child','Ads or links leading to this kind of content','Not sure, something seems wrong'],
+urg:'Tick any that apply',
+urgs:['A child seems to be in immediate danger','The child is someone I know or lives nearby','Live stream or ongoing incident','The child looks very young (under about 12)'],
+desc:'Briefly, what is happening (optional)',
+desc_note:'Do not describe the content itself. Say why you are concerned, such as the type of comments or the account’s behaviour.',
+go:'Prepare report',
+needlink:'Please enter a link or username.',
+r_h:'Your report is ready',
+pu:'Urgent: call first',pn:'Standard',
+sum_h:'Summary (text only, copy and send):',
+copy:'Copy',copied:'Copied',
+where:'Where to send it',
+verify:'Contact details can change. Check each organisation’s own site before sending.',
+again:'New report',
+d:[
+ {n:'999 National Emergency Service',t:'If a child is in immediate danger.',u:'tel:999',l:'999'},
+ {n:'National Child Helpline 1098',t:'Free call. Child protection support and advice.',u:'tel:1098',l:'1098'},
+ {n:'The platform’s own report tool',t:'Open the post or profile menu, choose Report, then pick child abuse or sexual exploitation. This is the fastest route.',u:'',l:''},
+ {n:'Internet Watch Foundation (IWF)',t:'International reporting portal. You can report anonymously.',u:'https://report.iwf.org.uk',l:'report.iwf.org.uk'},
+ {n:'NCMEC CyberTipline',t:'US-based child protection organisation.',u:'https://report.cybertip.org',l:'report.cybertip.org'}
+],
+learn:'<h2>Grooming warning signs</h2><ul><li>An unknown person contacts a child in secret or says “don’t tell anyone”</li><li>Gifts, phone credit or money offered</li><li>Asking for private photos, or threatening with them</li><li>A sudden change in the child: withdrawn, hiding the phone, sleep or mood changes</li></ul><h2>If a child tells you</h2><ul><li>Stay calm, listen, and say “you did the right thing telling me, it is not your fault”</li><li>Don’t interrogate, blame or punish the child</li><li>Get help from 1098 or local child protection services</li></ul><h2>Why not mass reporting</h2><p>False accusations can harm innocent people and have led to mob violence. Trained staff verify reports, so one accurate report to the right place is enough.</p>',
+foot:'This tool sends nothing to a server and stores nothing. Closing the page clears everything. It is not a substitute for legal or professional advice.',
+lbl:{p:'Platform',l:'Link/username',k:'Type',f:'Urgency flags',d:'Description',none:'None',head:'Child safety report'}
+}};
+var $=function(i){return document.getElementById(i)};
+function opts(sel,arr){sel.innerHTML='';arr.forEach(function(a,i){var o=document.createElement('option');o.value=i;o.textContent=a;sel.appendChild(o)})}
+function render(){
+ var t=T[L];document.documentElement.lang=L==='bn'?'bn':'en';
+ $('t_title').textContent=t.title;$('t_sub').textContent=t.sub;$('t_sos').innerHTML=t.sos;
+ $('tab1').textContent=t.tab1;$('tab2').textContent=t.tab2;
+ $('t_rules_h').textContent=t.rules_h;$('t_do').innerHTML=t.do;$('t_dont').innerHTML=t.dont;
+ $('l_platform').textContent=t.platform;$('l_link').textContent=t.link;$('link').placeholder=t.linkph;
+ $('l_kind').textContent=t.kind;$('l_urg').textContent=t.urg;$('l_desc').textContent=t.desc;
+ $('t_desc_note').textContent=t.desc_note;$('go').textContent=t.go;
+ var ps=$('platform').value||0,ks=$('kind').value||0;
+ opts($('platform'),t.platforms);opts($('kind'),t.kinds);$('platform').value=ps;$('kind').value=ks;
+ var checked=[].map.call(document.querySelectorAll('#urg input'),function(c){return c.checked});
+ $('urg').innerHTML='';
+ t.urgs.forEach(function(u,i){var d=document.createElement('label');d.className='chk';d.innerHTML='<input type="checkbox" value="'+i+'"><span></span>';d.querySelector('span').textContent=u;if(checked[i])d.querySelector('input').checked=true;$('urg').appendChild(d)});
+ $('learn').innerHTML=t.learn;$('t_foot').textContent=t.foot;
+ $('bn').setAttribute('aria-pressed',L==='bn');$('en').setAttribute('aria-pressed',L==='en');
+ if(!$('result').classList.contains('hide'))showResult();
+}
+var last=null;
+function showResult(){
+ var t=T[L];
+ var flags=[].filter.call(document.querySelectorAll('#urg input'),function(c){return c.checked}).map(function(c){return +c.value});
+ var urgent=flags.indexOf(0)>-1||flags.indexOf(2)>-1||(flags.length>=2);
+ var pe=$('r_pri');pe.textContent=urgent?t.pu:t.pn;pe.className='pri '+(urgent?'u':'n');
+ $('r_h').textContent=t.r_h;$('r_sum_h').textContent=t.sum_h;
+ var lb=t.lbl;
+ var txt=lb.head+'\n'+lb.p+': '+t.platforms[last.p]+'\n'+lb.l+': '+last.link+'\n'+lb.k+': '+t.kinds[last.k]+'\n'+lb.f+': '+(flags.length?flags.map(function(i){return t.urgs[i]}).join('; '):lb.none)+'\n'+lb.d+': '+(last.desc||'-');
+ $('r_sum').textContent=txt;$('copy').textContent=t.copy;$('r_where').textContent=t.where;$('r_verify').textContent=t.verify;$('again').textContent=t.again;
+ var box=$('dests');box.innerHTML='';
+ t.d.forEach(function(x,i){
+  if(!urgent&&i===0)return;
+  var d=document.createElement('div');d.className='dest';
+  var b=document.createElement('b');b.textContent=x.n;d.appendChild(b);
+  var p=document.createElement('span');p.textContent=x.t+' ';d.appendChild(p);
+  if(x.u){var a=document.createElement('a');a.href=x.u;a.textContent=x.l;if(x.u.indexOf('http')===0){a.target='_blank';a.rel='noopener noreferrer'}d.appendChild(a)}
+  box.appendChild(d)});
+ $('result').classList.remove('hide');
+}
+$('go').onclick=function(){
+ var link=$('link').value.trim();
+ if(!link){alert&&0;$('link').focus();$('link').style.borderColor='var(--warn-i)';$('link').placeholder=T[L].needlink;return}
+ $('link').style.borderColor='';
+ last={p:+$('platform').value,k:+$('kind').value,link:link,desc:$('desc').value.trim()};
+ showResult();$('result').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('copy').onclick=function(){
+ var b=$('copy'),txt=$('r_sum').textContent;
+ function done(){b.textContent=T[L].copied;setTimeout(function(){b.textContent=T[L].copy},1800)}
+ try{navigator.clipboard.writeText(txt).then(done,function(){sel()})}catch(e){sel()}
+ function sel(){var r=document.createRange();r.selectNodeContents($('r_sum'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
+};
+$('again').onclick=function(){
+ $('result').classList.add('hide');$('link').value='';$('desc').value='';
+ document.querySelectorAll('#urg input').forEach(function(c){c.checked=false});
+ $('formPanel').scrollIntoView({behavior:'smooth'});
+};
+$('bn').onclick=function(){L='bn';render()};
+$('en').onclick=function(){L='en';render()};
+function tab(n){
+ $('p1').classList.toggle('hide',n!==1);$('p2').classList.toggle('hide',n!==2);
+ $('tab1').setAttribute('aria-selected',n===1);$('tab2').setAttribute('aria-selected',n===2);
+}
+$('tab1').onclick=function(){tab(1)};$('tab2').onclick=function(){tab(2)};
+render();
+})();
+</script>
+</body>
+</html>
